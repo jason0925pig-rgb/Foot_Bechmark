@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SoftFoot · 人形机器人自适应足底与统一测评基准</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230284c7'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Crect x='8' y='8' width='16' height='16' rx='4' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.dataset.theme = localStorage.getItem('sf-theme') || 'light';</script>
 </head>
@@ -15,7 +16,7 @@
     <a href="#design">3×4 设计与外壳</a>
     <a href="#explorer">3D 地形探索</a>
     <a href="#videos">对比实测</a>
-    <a href="#benchmark">6 脚矩阵榜单</a>
+    <a href="#benchmark">基准实测与矩阵</a>
     <a href="#protocol">学术评测规范</a>
   </nav>
   <div class="tbtns">
@@ -36,7 +37,7 @@
         <div class="btnrow">
           <a class="btn primary" href="#explorer">进入 3D 地形交互 <span class="arr">→</span></a>
           <a class="btn ghost" href="#design">查看 3×4 硬件与 3D 外壳</a>
-          <a class="btn ghost" href="#benchmark">6 脚统一对比矩阵</a>
+          <a class="btn ghost" href="#benchmark">查看基准实测与矩阵</a>
         </div>
       </div>
       <div class="showcase">
@@ -56,7 +57,7 @@
       <div class="stat"><b><span data-count="15">15</span> 节</b><span>SoftFoot 3×4 单脚 3 链独立趾节，被动随形包络障碍与斜坡</span></div>
       <div class="stat"><b><span data-count="36">36</span> 点</b><span>全图稠密 3D 交互目标点（慢走 / 快跑两档真物理轨迹实时驱动）</span></div>
       <div class="stat"><b><span data-count="48">48</span> 通道</b><span>ES-48P 足底阵列同步映射，实时读取仿真接触压强与压力中心</span></div>
-      <div class="stat"><b><span data-count="6">6</span> 组构型</b><span>严格控制变量的标准化足底对照矩阵（基准、尺寸、链数、胶底消融）</span></div>
+      <div class="stat"><b><span data-count="7">7</span> 组构型</b><span>2 组同条件双种子实测基准 + 5 组已完成 MuJoCo 静力校验的控制变量构型</span></div>
     </div>
   </div>
 </section>
@@ -66,7 +67,7 @@
   <div class="band-in">
     <p class="kicker">核心价值与基准发现</p>
     <h2>结构顺应性带来的可验证力学收益</h2>
-    <p class="sub">基于同地形、同指令速度及 1 ms 动力学高频采样的原型基准对比测试，自适应链条足底架构在非结构化地形上展现出三项核心优势（注：3×4 最新外壳定版全量同条件跑批结果将在下一阶段统一补入下方 6 脚矩阵）。</p>
+    <p class="sub">基于同地形、同指令速度及 1 kHz 动力学高频采样的双种子正式基准对照，自适应链条足底架构在非结构化地形上展现出三项可复现的核心优势（完整分地形与分速度实测明细及 5 组 3×4 定版物理构型见第 04 节）。</p>
     <div class="findings">
       <div class="find reveal">
         <div class="big gradtext">−21% ~ −45%</div>
@@ -220,9 +221,9 @@
 <!-- ============ 04. 6-FOOT BENCHMARK MATRIX ============ -->
 <section class="sec" id="benchmark">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="n">04</span>标准化 6 脚对照矩阵</p>
-    <h2>统一控制变量 Benchmark 对比榜单</h2>
-    <p class="sub">在同一把尺子下依次隔离尺寸缩放（100% vs 115%）、足底链数（3 链 vs 4 链 vs 5 链）与橡胶鞋底三项设计因素。已有同条件评测结果的组已填入实数并附 Wilson 95% 置信区间；其余规划纳入统一评测的脚型先以 <code>/</code> 占位，完成统一跑测后直接回填。</p>
+    <p class="kicker"><span class="n">04</span>双种子基准实测与控制变量矩阵</p>
+    <h2>标准化对照实测榜单与已建模构型库</h2>
+    <p class="sub">第一部分呈现 <b>Unitree R1 原装刚性脚</b>与 <b>SoftFoot 基准原型（4×5 · 100%）</b>在一致奖励、课程顺序与双随机种子（每格 <code>n = 2,304</code> 局）下的全量评测对比；第二部分列出已完成 MuJoCo 全模型装配、碰撞封装与推杆行程标定的 5 组 3×4 定版及控制变量足底方案（暂未分配集群 GPU 跑批，仅如实展示静态与站立动力学校验值）。</p>
   </div>
   <div id="matrixBox"></div>
 </section>
@@ -270,12 +271,12 @@
       <a href="#design">3×4 设计与 3D 外壳</a>
       <a href="#explorer">3D 地形交互探索</a>
       <a href="#videos">同框实测视频</a>
-      <a href="#benchmark">6 脚统一矩阵</a>
+      <a href="#benchmark">基准实测与矩阵</a>
       <a href="#protocol">评测准则</a>
     </div>
     <div>
-      <h5>展示版本</h5>
-      <p>Confidential Preview · 面向项目评审与合作伙伴展示使用</p>
+      <h5>静态发布版本</h5>
+      <p>GitHub Pages Edition · 100% 离线静态构建，支持浏览器直接运行与云端托管</p>
       <a href="index.html" class="langlink">Switch to English</a>
     </div>
   </div>

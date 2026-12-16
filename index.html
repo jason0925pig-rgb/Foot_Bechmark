@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SoftFoot · Adaptive Humanoid Foot & Standardized Benchmark</title>
+<title>SoftFoot · Adaptive Humanoid Foot &amp; Standardized Benchmark</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230284c7'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Crect x='8' y='8' width='16' height='16' rx='4' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.dataset.theme = localStorage.getItem('sf-theme') || 'light';</script>
 </head>
@@ -15,7 +16,7 @@
     <a href="#design">3×4 Design & Shells</a>
     <a href="#explorer">3D Terrain Explorer</a>
     <a href="#videos">Video Comparisons</a>
-    <a href="#benchmark">6-Foot Matrix</a>
+    <a href="#benchmark">Benchmark &amp; Suite</a>
     <a href="#protocol">Protocol</a>
   </nav>
   <div class="tbtns">
@@ -35,8 +36,8 @@
         <p class="lead"><b>SoftFoot 3×4</b> integrates 15 articulated toe segments across three parallel chains, a 2% pre-strained slotted PU rubber outsole, calibrated SWP-B support springs, and lightweight V1/V2 protective shells onto Unitree R1 under one reproducible evaluation benchmark.</p>
         <div class="btnrow">
           <a class="btn primary" href="#explorer">Launch 3D Explorer <span class="arr">→</span></a>
-          <a class="btn ghost" href="#design">3×4 Hardware & Shells</a>
-          <a class="btn ghost" href="#benchmark">6-Foot Benchmark Matrix</a>
+          <a class="btn ghost" href="#design">3×4 Hardware &amp; Shells</a>
+          <a class="btn ghost" href="#benchmark">Benchmark &amp; Suite</a>
         </div>
       </div>
       <div class="showcase">
@@ -56,7 +57,7 @@
       <div class="stat"><b><span data-count="15">15</span> Segments</b><span>3 articulated plantar chains per foot adapting passively to bars and stones</span></div>
       <div class="stat"><b><span data-count="36">36</span> Targets</b><span>Dense interactive 3D terrain waypoints with Walk & Run physics trajectories</span></div>
       <div class="stat"><b><span data-count="48">48</span> Taxels</b><span>ES-48P insole pressure channels synchronized with ground contact forces</span></div>
-      <div class="stat"><b><span data-count="6">6</span> Foot Models</b><span>Controlled factorial benchmark comparing scale, chain count, and rubber sole</span></div>
+      <div class="stat"><b><span data-count="7">7</span> Variants</b><span>2 dual-seed evaluated RL baselines + 5 physics-verified MuJoCo factorial models</span></div>
     </div>
   </div>
 </section>
@@ -66,7 +67,7 @@
   <div class="band-in">
     <p class="kicker">Key Validated Findings</p>
     <h2>Measurable mechanical advantages on unstructured terrain</h2>
-    <p class="sub">Under matched terrain conditions, commanded speeds, and 1 kHz physics force logging, the compliant multi-chain foot architecture demonstrates consistent gains across three key dimensions. (Unified re-runs for the 3×4 production shell and ablation variants will populate the 6-foot table below.)</p>
+    <p class="sub">Under matched terrain conditions, commanded speeds, and 1 kHz physics force logging, the compliant multi-chain foot architecture demonstrates consistent gains across three key dimensions (full formal baseline metrics and all 5 physics-verified factorial models follow in Section 04).</p>
     <div class="findings">
       <div class="find reveal">
         <div class="big gradtext">−21% to −45%</div>
@@ -220,9 +221,9 @@
 <!-- ============ 04. 6-FOOT BENCHMARK MATRIX ============ -->
 <section class="sec" id="benchmark">
   <div class="sec-head reveal">
-    <p class="kicker"><span class="n">04</span>Standardized 6-Foot Control Matrix</p>
-    <h2>Factorial Foot Comparison Benchmark</h2>
-    <p class="sub">Isolates scale factor (100% vs 115%), chain count (3 vs 4 vs 5 chains), and rubber outsole contribution under identical RL training and test protocols. Currently evaluated groups show verified metrics with 95% Wilson intervals; remaining configurations carry clean <code>/</code> placeholders until unified benchmark re-runs finish.</p>
+    <p class="kicker"><span class="n">04</span>Evaluated Baseline &amp; Verified Hardware Suite</p>
+    <h2>Standardized Benchmark Leaderboard &amp; Factorial Model Matrix</h2>
+    <p class="sub">Part I presents full dual-seed evaluations comparing <b>Unitree R1 Rigid Foot</b> vs. <b>SoftFoot Prototype (4×5 · 100%)</b> under identical reward, curriculum, and test conditions (<code>n = 2,304</code> per cell). Part II documents all 5 production and factorial MuJoCo models that have completed geometric synthesis and static settling verification (GPU cluster RL sweeps currently paused).</p>
   </div>
   <div id="matrixBox"></div>
 </section>
@@ -270,12 +271,12 @@
       <a href="#design">3×4 Design & Shells</a>
       <a href="#explorer">3D Terrain Explorer</a>
       <a href="#videos">Video Comparisons</a>
-      <a href="#benchmark">6-Foot Matrix</a>
+      <a href="#benchmark">Benchmark &amp; Suite</a>
       <a href="#protocol">Benchmark Protocol</a>
     </div>
     <div>
-      <h5>Preview Edition</h5>
-      <p>Confidential Preview · Designed for investor review & partner evaluation</p>
+      <h5>Static Release</h5>
+      <p>GitHub Pages Edition · 100% self-contained bundle for offline demo &amp; cloud hosting</p>
       <a href="zh.html" class="langlink">切换到中文版</a>
     </div>
   </div>

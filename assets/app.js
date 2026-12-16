@@ -85,60 +85,118 @@ if ($('#vidFilters')) {
   renderVideos('all');
 }
 
-/* ---------- 6-Foot Standardized Benchmark Matrix ---------- */
+/* ---------- Evaluated Baseline Leaderboard & Verified Hardware Suite ---------- */
 let M = null;
 const mState = { map: 'hill', speed: '1.0' };
 const MAPS = ZH ? [['hill', '梯度鹅卵石坡地'], ['gravel', '碎石坡'], ['bars', '随机横杆鼓包'], ['flat', '硬质平地']]
   : [['hill', 'Cobble Slope'], ['gravel', 'Gravel'], ['bars', 'Bars & Bumps'], ['flat', 'Flat Ground']];
 
+function deltaTag(val, baseVal, lowerBetter = true) {
+  if (val == null || baseVal == null || baseVal === 0) return '';
+  const d = (val - baseVal) / Math.abs(baseVal) * 100;
+  if (!Number.isFinite(d)) return '';
+  const good = lowerBetter ? d < -2 : d > 2;
+  const cls = good ? 'good' : (Math.abs(d) <= 2 ? '' : 'warn');
+  const s = (d > 0 ? '+' : '') + d.toFixed(1) + '%';
+  return ` <span class="tag ${cls}" style="font-size:10.5px;padding:1px 6px">${s}</span>`;
+}
+
 function renderMatrix() {
   if (!M) return;
   const root = $('#matrixBox');
-  const slash = `<span class="slash" title="${T('Pending unified benchmark run', '待统一基准补跑测试')}">/</span>`;
-  let html = `<div class="controls">`;
+  const evalFeet = M.feet.filter(f => f.status === 'evaluated');
+  const stagedFeet = M.feet.filter(f => f.status !== 'evaluated');
+  const rigFoot = evalFeet.find(f => f.id === 'unitree_r1_rigid');
+  const rigCell = (rigFoot && rigFoot.data && rigFoot.data[mState.map]) ? rigFoot.data[mState.map][mState.speed] : null;
+
+  let html = `<h3>${T('Part I · Dual-Seed Formal RL Leaderboard (1 kHz Contact Metrics)', '一、同条件双种子正式评测对比榜单（1 kHz 高频采样）')}</h3>`;
+  html += `<div class="controls">`;
   html += `<label>${T('Terrain', '测试地形')}</label>${segHTML('mp', MAPS, mState.map)}`;
   html += `<label style="margin-left:10px">${T('Command speed', '指令速度')}</label>${segHTML('sp', M.speeds.map(v => [v.toFixed(1), `${v.toFixed(1)} m/s`]), mState.speed)}`;
   html += `</div>`;
 
   html += `<div class="tablewrap"><table><thead><tr>
-    <th>${T('Foot Model (Control Group)', '对照脚型（控制变量组）')}</th>
+    <th>${T('Evaluated Foot Model', '已测足底构型')}</th>
     <th>${T('Chains · Scale', '链数 · 尺寸')}</th>
     <th>${T('Status', '状态')}</th>
     <th class="num">${T('Completion (95% CI)', '走完率（95% 区间）')}</th>
     <th class="num">${T('Actual Speed', '实际速度')}</th>
     <th class="num">${T('Impact Peak', '冲击峰值')}</th>
-    <th class="num">${T('Loading Rate', '加载率')}</th>
+    <th class="num">${T('Loading Rate', '加载率（对比基准）')}</th>
     <th class="num">${T('Vibration', '高频震动')}</th>
     <th class="num">${T('CoT', '能耗 CoT')}</th>
   </tr></thead><tbody>`;
 
-  for (const ft of M.feet) {
-    const roleTag = ft.id === 'unitree_r1_rigid' ? 'rigid' : (ft.id === 'softfoot_3x4_115' ? 'soft' : '');
-    const stBadge = ft.status === 'evaluated'
-      ? `<span class="tag good">${T('Evaluated', '已测试')}</span>`
-      : `<span class="tag pend">${T('Pending /', '待统一跑测')}</span>`;
+  for (const ft of evalFeet) {
+    const roleTag = ft.id === 'unitree_r1_rigid' ? 'rigid' : 'soft';
     const cell = (ft.data && ft.data[mState.map]) ? ft.data[mState.map][mState.speed] : null;
     const roleTxt = ZH ? ft.role_zh : ft.role_en;
     const nameTxt = ZH ? ft.name_zh : ft.name_en;
     const specTxt = ZH ? ft.spec_zh : ft.spec_en;
+    const isCmp = ft.id !== 'unitree_r1_rigid' && cell && rigCell;
+    const lrTag = isCmp ? deltaTag(cell.loadrate_bws, rigCell.loadrate_bws, true) : '';
+    const cotTag = isCmp ? deltaTag(cell.cot, rigCell.cot, true) : '';
 
     html += `<tr>
       <td><span class="tag ${roleTag}">${roleTxt}</span> <b>${nameTxt}</b><br><span class="note">${specTxt}</span></td>
       <td><code>${ft.chains}</code> · ${ft.scale}</td>
-      <td>${stBadge}</td>
-      <td class="num">${cell ? `${pct(cell.success)} ${ciBar(cell.ci_lo, cell.ci_hi, cell.success)}<br><span class="note">n=${cell.n}</span>` : slash}</td>
-      <td class="num">${cell ? `${fmt(cell.v_actual, 2)} m/s` : slash}</td>
-      <td class="num">${cell ? `${fmt(cell.impact_bw, 2)} ×BW` : slash}</td>
-      <td class="num">${cell ? `${fmt(cell.loadrate_bws, 0)} BW/s` : slash}</td>
-      <td class="num">${cell ? `${fmt(cell.acc_hi, 2)} m/s²` : slash}</td>
-      <td class="num">${cell ? fmt(cell.cot, 2) : slash}</td>
+      <td><span class="tag good">${T('Evaluated', '已实测')}</span></td>
+      <td class="num">${cell ? `${pct(cell.success)} ${ciBar(cell.ci_lo, cell.ci_hi, cell.success)}<br><span class="note">n=${cell.n.toLocaleString('en-US')}</span>` : '–'}</td>
+      <td class="num">${cell ? `${fmt(cell.v_actual, 2)} m/s` : '–'}</td>
+      <td class="num">${cell ? `${fmt(cell.impact_bw, 2)} ×BW` : '–'}</td>
+      <td class="num">${cell ? `${fmt(cell.loadrate_bws, 0)} BW/s${lrTag}` : '–'}</td>
+      <td class="num">${cell ? `${fmt(cell.acc_hi, 2)} m/s²` : '–'}</td>
+      <td class="num">${cell ? `${fmt(cell.cot, 2)}${cotTag}` : '–'}</td>
     </tr>`;
   }
   html += `</tbody></table></div>`;
   html += `<p class="note">${T(
-    'Cells marked with "/" indicate control configurations already specified for the standardized 6-foot benchmark awaiting unified multi-seed evaluation. Existing evaluated baseline row summarizes paired seeds at matched protocol conditions (8 s horizon, random pushes enabled).',
-    '表中标“/”的项对应已完成设计定型或列入控制变量矩阵的脚型方案，将按同一套奖励与课程配置统一跑测后直接回填对应列；“已测试”行来自双种子同条件统一基准评测。'
+    'Evaluated rows aggregate paired training & evaluation seeds under identical reward, terrain curriculum, and 8 s push-perturbation protocol (percentage tags show relative change vs. Unitree R1 Rigid).',
+    '以上两行均为完全相同奖励函数、地形课程与随机外推扰动（8 s/局）下的双训练种子 × 双评测种子实测汇总；绿色百分比标签表示相对 Unitree R1 原装刚性脚的变化幅度。'
   )}</p>`;
+
+  if (stagedFeet.length) {
+    html += `<h3 style="margin-top:30px">${T('Part II · Production 3×4 & Factorial Control Suite (MuJoCo Models Verified)', '二、3×4 定版及 5 组控制变量物理模型库（MuJoCo 装配与静力校验通过）')}</h3>`;
+    html += `<div class="tablewrap"><table><thead><tr>
+      <th>${T('Factorial Configuration', '控制变量构型')}</th>
+      <th>${T('Chains · Scale', '链数 · 尺寸')}</th>
+      <th>${T('Outsole &amp; Springs', '胶底与压簧规格')}</th>
+      <th class="num">${T('Robot Mass', '整机质量')}</th>
+      <th class="num">${T('Standing Pelvis Z', '站立高度')}</th>
+      <th class="num">${T('Foot Col. Geoms', '足部碰撞体')}</th>
+      <th class="num">${T('7 mm Pushrod', '7 mm 推杆到位')}</th>
+      <th>${T('RL Eval Queue', '仿真验证状态')}</th>
+    </tr></thead><tbody>`;
+
+    for (const ft of stagedFeet) {
+      const roleTag = ft.id === 'softfoot_3x4_115' ? 'soft' : '';
+      const roleTxt = ZH ? ft.role_zh : ft.role_en;
+      const nameTxt = ZH ? ft.name_zh : ft.name_en;
+      const specTxt = ZH ? ft.spec_zh : ft.spec_en;
+      const soleTxt = ZH ? ft.sole_zh : ft.sole_en;
+      const sprTxt = ZH ? ft.springs_zh : ft.springs_en;
+      const ph = ft.physics_check || {};
+      const rods = Array.isArray(ph.rod_mm_at_7mm_cmd) ? `${Number(ph.rod_mm_at_7mm_cmd[0]).toFixed(2)} mm` : '–';
+      const stTxt = ph.finite ? T('Model Verified · Eval Paused', '物理已校验 · 暂未跑批') : T('Pending', '待接入');
+
+      html += `<tr>
+        <td><span class="tag ${roleTag}">${roleTxt}</span> <b>${nameTxt}</b><br><span class="note">${specTxt}</span></td>
+        <td><code>${ft.chains}</code> · ${ft.scale}</td>
+        <td>${soleTxt}<br><span class="note">${sprTxt}</span></td>
+        <td class="num">${ph.total_mass_kg != null ? `${Number(ph.total_mass_kg).toFixed(2)} kg` : '–'}</td>
+        <td class="num">${ph.pelvis_z_m != null ? `${Number(ph.pelvis_z_m).toFixed(4)} m` : '–'}</td>
+        <td class="num">${ph.sf_col_geoms ?? '–'}</td>
+        <td class="num">${rods}</td>
+        <td><span class="tag pend">${stTxt}</span></td>
+      </tr>`;
+    }
+    html += `</tbody></table></div>`;
+    html += `<p class="note">${T(
+      'All five hardware variants (3×4 115% flagship, 3×4 100% scale control, 4×5 115%, 5-chain 115%, and 3×4 no-rubber ablation) are built as self-contained MJCF packages and verified under 0.5 ms MuJoCo settling (mass & pelvis height matched across 115% controls; 3×4 no-rubber is exactly −2.5 mm lower and −116 g lighter). Multi-GPU RL sweeps are currently paused pending cluster GPU allocation.',
+      '上述 5 组构型均已独立打包为完整可运行 MuJoCo 模型并通过 0.5 ms 步长站立静力与推杆行程验证（三组 115% 对照整机质量与站高严格齐平，无橡胶垫消融版精确减去 2.5 mm 鞋底厚度与双脚 116 g 胶底/压条质量）。目前集群暂未安排大规模 RL 跑批，故未列示伪造或不同奖励的混合成绩。'
+    )}</p>`;
+  }
+
   root.innerHTML = html;
 
   $$('.seg', root).forEach(s => $$('button', s).forEach(b => b.addEventListener('click', () => {
