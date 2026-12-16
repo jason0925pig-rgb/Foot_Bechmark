@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftFoot · 人形机器人自适应足底与统一测评基准</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230284c7'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Crect x='8' y='8' width='16' height='16' rx='4' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('sf-theme') || 'light';</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="top on-hero" id="topbar">
+  <a class="brand" href="#top"><span class="logo"></span>SoftFoot <small>Benchmark</small></a>
+  <nav id="nav">
+    <a href="#design">3×4 设计与外壳</a>
+    <a href="#explorer">3D 地形探索</a>
+    <a href="#videos">对比实测</a>
+    <a href="#benchmark">基准实测与矩阵</a>
+    <a href="#protocol">学术评测规范</a>
+  </nav>
+  <div class="tbtns">
+    <a class="langbtn" id="langBtn" href="index.html" hreflang="en">EN</a>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="切换深色或浅色模式">◐</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="bggrid" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span>Unitree R1 · 自适应仿生足底 · 统一测试基准</span>
+        <h1>用被动顺应足底，<span class="gradtext">重塑人形机器人</span>崎岖地形通过力。</h1>
+        <p class="lead">围绕 Unitree R1 打造的 <b>SoftFoot 3×4</b> 模块化自适应足底，以 15 节多链仿生趾骨、2% 预拉伸开槽 PU 橡胶底、可调刚度 SWP-B 压簧与 V1/V2 工业外壳构成，在保持与原装脚同条件评测的基础上实现柔和落地与高包络防滑。</p>
+        <div class="btnrow">
+          <a class="btn primary" href="#explorer">进入 3D 地形交互 <span class="arr">→</span></a>
+          <a class="btn ghost" href="#design">查看 3×4 硬件与 3D 外壳</a>
+          <a class="btn ghost" href="#benchmark">查看基准实测与矩阵</a>
+        </div>
+      </div>
+      <div class="showcase">
+        <div class="sc-top">
+          <span class="seg" id="heroSeg">
+            <button class="on" data-i="0">随机横杆对比</button>
+            <button data-i="1">鹅卵石坡地</button>
+            <button data-i="2">平地标准步态</button>
+          </span>
+          <span class="tag soft">MuJoCo 实测对比</span>
+        </div>
+        <video id="heroVideo" src="media/video/bars_soft_vs_rigid_15.mp4#t=0.5" muted loop playsinline autoplay preload="auto"></video>
+        <div class="cap" id="heroCap"></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-count="15">15</span> 节</b><span>SoftFoot 3×4 单脚 3 链独立趾节，被动随形包络障碍与斜坡</span></div>
+      <div class="stat"><b><span data-count="36">36</span> 点</b><span>全图稠密 3D 交互目标点（慢走 / 快跑两档真物理轨迹实时驱动）</span></div>
+      <div class="stat"><b><span data-count="48">48</span> 通道</b><span>ES-48P 足底阵列同步映射，实时读取仿真接触压强与压力中心</span></div>
+      <div class="stat"><b><span data-count="7">7</span> 组构型</b><span>2 组同条件双种子实测基准 + 5 组已完成 MuJoCo 静力校验的控制变量构型</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORE HIGHLIGHTS ============ -->
+<section class="band" id="glance">
+  <div class="band-in">
+    <p class="kicker">核心价值与基准发现</p>
+    <h2>结构顺应性带来的可验证力学收益</h2>
+    <p class="sub">基于同地形、同指令速度及 1 kHz 动力学高频采样的双种子正式基准对照，自适应链条足底架构在非结构化地形上展现出三项可复现的核心优势（完整分地形与分速度实测明细及 5 组 3×4 定版物理构型见第 04 节）。</p>
+    <div class="findings">
+      <div class="find reveal">
+        <div class="big gradtext">−21% ~ −45%</div>
+        <h4>落地瞬时冲击加载率（Loading Rate）显著减缓</h4>
+        <p>在鹅卵石坡、碎石坡与横杆鼓包三类崎岖地形上，自适应链条结构延长触地缓冲相位、使竖直地面反力上升速率降低 21% 至 45%（1.5 与 1.8 m/s 高速档呈强一致优势）。</p>
+        <span class="lvl">1 ms 高频采样 · 四组独立训练种子配对一致指向</span>
+      </div>
+      <div class="find reveal">
+        <div class="big">≈ 3 × 接触包络</div>
+        <h4>多链独立贴地与高压尖刺分散</h4>
+        <p>在随机树枝与 30 cm 起伏横杆上，分体胶底与多链趾节可各自起伏包络障碍，避免传统刚性单板踩棱边造成的单点极高局部压强，大幅抑制微打滑。</p>
+        <span class="lvl">2.5 mm 开槽胶底 · 横向独立顺应性实测</span>
+      </div>
+      <div class="find reveal">
+        <div class="big">3 / 3 非劣性</div>
+        <h4>复杂崎岖地形通过率保持稳定</h4>
+        <p>在严格“不更差”检验门槛（−10 个百分点 Wilson 95% 区间下限）下，坡地、碎石与横杆三种崎岖地形全部达标，实现低冲击缓冲与通行可靠性的平衡。</p>
+        <span class="lvl">Wilson 95% 置信区间 · 每格 n = 2,304 局标准评测</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<!-- ============ 01. DESIGN & 3D SHELLS ============ -->
+<section class="sec" id="design">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="n">01</span>核心产品架构</p>
+    <h2>SoftFoot 3×4（115%）硬件设计与双色工业外壳</h2>
+    <p class="sub">作为统一对外定版架构，SoftFoot 3×4 采用三链十五节等面积强化构型、2% 预拉伸五指开槽胶底与市售 SWP-B 高刚度压缩弹簧，外覆轻量化 PA12 工业防护外壳并完全适配 Unitree R1 踝部接口。</p>
+  </div>
+
+  <div class="feetgrid">
+    <div class="card foot reveal">
+      <div class="cover"><img src="media/hw/shell_r1_comparison.png" alt="R1 原装硬脚对比示意" loading="lazy"></div>
+      <div class="body">
+        <span class="tag rigid">基准参照</span>
+        <h4>Unitree R1 原装刚性脚</h4>
+        <p>原厂整块平板接触脚底板，结构刚度高、无被动关节自由度与缓冲行程，作为全部对比基准的统一参照系。</p>
+        <div class="specs"><span>一体刚性接触板</span><span>无主动推杆</span><span>100% 原装尺寸</span></div>
+      </div>
+    </div>
+    <div class="card foot reveal">
+      <div class="cover"><img src="media/hw/shell_obstacle_conform.png" alt="SoftFoot 3x4 外壳跨越横杆顺应" loading="lazy"></div>
+      <div class="body">
+        <span class="tag soft">旗舰产品构型</span>
+        <h4>SoftFoot 3×4 · 115%（开槽胶底 + 调参弹簧 + 工业外壳）</h4>
+        <p>3 条纵链共 15 节自适应趾骨，底部锚固 2.5 mm 夹布开槽胶底（预拉伸 2%），配合 60 N 线性推杆与 SWP-B 螺旋压簧调节整脚柔顺度。</p>
+        <div class="specs"><span>15 个可动趾节</span><span>3 × 6,700 N/m 胶指</span><span>60 N 推杆驱动</span><span>V1 / V2 双款外壳</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>3D 装配总成与核心物理参数</h3>
+  <div class="grid2">
+    <div class="reveal">
+      <div class="controls" id="mvSeg">
+        <label>外观选型</label>
+        <span class="seg">
+          <button class="on" data-src="media/3d/SoftFoot_3x4_115_V1_AeroWhite.glb">V1 · 航空白机甲版</button>
+          <button data-src="media/3d/SoftFoot_3x4_115_V2_CarbonGold.glb">V2 · 碳纤暗金外骨骼</button>
+        </span>
+      </div>
+      <div id="mvBox" class="stage">
+        <model-viewer id="mvEl" src="media/3d/SoftFoot_3x4_115_V1_AeroWhite.glb" camera-controls auto-rotate shadow-intensity="0.65" exposure="1.05" style="width:100%;height:100%" alt="SoftFoot 3×4 外壳总成"></model-viewer>
+      </div>
+      <p class="note">完全本地离线渲染：左键拖动 360° 查看各向细节，滚轮缩放观察内部螺旋支撑弹簧与橡胶底开槽通道。</p>
+    </div>
+    <div class="reveal">
+      <div class="tablewrap"><table>
+        <thead><tr><th>3×4 设计与仿真参数项</th><th>规格数值</th></tr></thead>
+        <tbody id="specsTable"></tbody>
+      </table></div>
+      <div class="tablewrap" style="margin-top:14px"><table>
+        <thead><tr><th>V1 / V2 外壳几何与间隙校验</th><th class="num">V1 航空白</th><th class="num">V2 碳纤暗金</th></tr></thead>
+        <tbody id="shellTable"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <h3>关键工程细节渲染图集（点击查看大图）</h3>
+  <div class="gallery" id="hwGallery"></div>
+</section>
+
+<!-- ============ 02. INTERACTIVE 3D EXPLORER ============ -->
+<section class="sec" id="explorer">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="n">02</span>交互式 3D 地形探索</p>
+    <h2>点击 3D 鹅卵石坡地任意位置，实时观察行走、停步与足底压力</h2>
+    <p class="sub">纯静态 Three.js 实时渲染场景内置 ±6.5 m 起伏坡地与 3,543 块不规则鹅卵石，已预烘焙铺满全图的 <b>36 个目标航点 × 慢走（0.70 m/s）/ 快跑（1.45 m/s）</b> 物理仿真轨迹与原地平衡态。</p>
+  </div>
+
+  <div class="notice"><span><b>操作提示：</b>在 3D 地形或右上角雷达小地图<b>左键点击任意处</b>，即投放绿色信标并吸附最近目标点迈步走过去；<b>左键拖拽</b>旋转视角、<b>滚轮</b>推近观察脚底踩石细节；<b>鼠标右键</b>（或点“停步”）立即取消目标并平滑切换回原地站立。下方足底压力由仿真接触力按 ES-48P 阵列等面积换算，色阶于 1,500 kPa 处封顶。</span></div>
+
+  <div class="xp3d">
+    <div>
+      <div class="canvas3d-wrap" id="canvas3dWrap">
+        <div class="loadmask" id="load3dMask">正在加载本地 3D 机器人与鹅卵石地形资源……</div>
+        <div class="hud-top">
+          <div class="hud-group" aria-label="外壳切换">
+            <button class="on" data-shell="v1">V1 白壳</button>
+            <button data-shell="v2">V2 暗金</button>
+            <button data-shell="bare">透视裸构型</button>
+          </div>
+          <div class="hud-group" aria-label="速度档位">
+            <button data-spd="walk">慢走 0.70</button>
+            <button class="on" data-spd="run">快跑 1.45</button>
+          </div>
+          <div class="hud-group" aria-label="相机与停步">
+            <button class="on" id="btnFollow3d">跟随相机</button>
+            <button class="danger" id="btnStop3d">右键/点击原地停步</button>
+          </div>
+        </div>
+        <div class="minimap-box">
+          <canvas id="minimapCanvas" width="220" height="220"></canvas>
+          <div class="minimap-cap">俯视 36 航点图（点击跳转）</div>
+        </div>
+        <div class="hud-bot">
+          <button class="iconbtn" id="btnPlay3d" type="button" style="width:28px;height:28px;font-size:12px;background:rgba(255,255,255,.15);border:0;color:#fff" aria-label="播放或暂停">❚❚</button>
+          <input id="scrubber3d" type="range" min="0" max="100" value="0">
+          <span id="time3dLab" style="font-variant-numeric:tabular-nums;min-width:74px;text-align:right">0.0 / 0.0 s</span>
+        </div>
+      </div>
+      <p class="note" id="status3d" style="margin-top:10px;font-weight:600;color:var(--ink-2)">初始化中……</p>
+    </div>
+
+    <div>
+      <div class="footpanel">
+        <h5><span><span class="tag soft">SoftFoot 3×4</span> 仿真 ES-48P 足底压力</span><span class="note" style="margin:0">左脚 · 右脚</span></h5>
+        <canvas id="footCanvas" width="380" height="305"></canvas>
+        <div class="readout" id="roPressure">等待数据同步……</div>
+      </div>
+      <div class="legend"><span>0 kPa</span><span class="ramp" id="rampBar"></span><span>≥ 1,500 kPa（色阶封顶 · 红点为压力中心 CoP）</span></div>
+      <div class="chart" id="grfChart"></div>
+      <p class="note">注：全图 36 点轨迹与足底压力来自同一控制步物理接触解算，踩石支撑期与腾空相切换完全同步；其他地形对比见下方实测视频区。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03. COMPARISON VIDEOS ============ -->
+<section class="sec" id="videos">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="n">03</span>同框对比实测</p>
+    <h2>横杆、鹅卵石与胶底消融高清视频展示</h2>
+    <p class="sub">集中对比横杆鼓包、起伏鹅卵石坡及“增加 2% 预拉伸开槽胶底 vs 无胶底”在 1.5 m/s 指令速度下的真实动力学差异（悬停预览，点击全屏播放）。</p>
+  </div>
+  <div class="controls" id="vidFilters"></div>
+  <div class="gallery" id="vidGallery"></div>
+</section>
+
+<!-- ============ 04. 6-FOOT BENCHMARK MATRIX ============ -->
+<section class="sec" id="benchmark">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="n">04</span>双种子基准实测与控制变量矩阵</p>
+    <h2>标准化对照实测榜单与已建模构型库</h2>
+    <p class="sub">第一部分呈现 <b>Unitree R1 原装刚性脚</b>与 <b>SoftFoot 基准原型（4×5 · 100%）</b>在一致奖励、课程顺序与双随机种子（每格 <code>n = 2,304</code> 局）下的全量评测对比；第二部分列出已完成 MuJoCo 全模型装配、碰撞封装与推杆行程标定的 5 组 3×4 定版及控制变量足底方案（暂未分配集群 GPU 跑批，仅如实展示静态与站立动力学校验值）。</p>
+  </div>
+  <div id="matrixBox"></div>
+</section>
+
+<!-- ============ 05. PROTOCOL & METRICS ============ -->
+<section class="sec" id="protocol">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="n">05</span>学术评测规范与指标体系</p>
+    <h2>统一、公平、可复现的评测标准</h2>
+    <p class="sub">为确保硬件改版带来的物理收益不被强化学习随机性或速度偏差掩盖，本 Benchmark 严格执行以下六项统计与物理对比准则。</p>
+  </div>
+
+  <div class="grid4" style="margin-bottom:20px">
+    <figure class="reveal"><div class="shot"><img src="media/img/hill_strip.jpg" alt="梯度鹅卵石坡地" loading="lazy"><span class="lab">坡地鹅卵石</span></div><figcaption>±20 cm 起伏缓坡散落突出约 4.4 cm 的不规则石块。</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="media/img/gravel_strip.jpg" alt="碎石地形" loading="lazy"><span class="lab">碎石坡地</span></div><figcaption>密集 5–8 cm 碎石颗粒，单脚落地同时承受多向侧滑挤压。</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="media/img/bars_strip.jpg" alt="随机横杆鼓包" loading="lazy"><span class="lab">横杆与鼓包</span></div><figcaption>最高 ±30 cm 随机起伏配 2–7 cm 横杆阵列（模拟树根障碍）。</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="media/hw/shell_r1_comparison.png" alt="平地基准" loading="lazy"><span class="lab">平地参照与五档速度</span></div><figcaption>覆盖 0.5 / 0.7 / 1.0 / 1.5 / 1.8 m/s 五档指令，每局 8 s 含随机外推扰动。</figcaption></figure>
+  </div>
+
+  <div class="rules">
+    <div class="card rule reveal"><span class="ix">准则 01</span><h4>同配方双随机种子</h4><p>每种待测脚型均使用完全一致的奖励函数、课程顺序、训练轮数与末期存档，独立训练两个随机种子并全量交叉配对。</p></div>
+    <div class="card rule reveal"><span class="ix">准则 02</span><h4>实测速度对齐比较</h4><p>冲击峰值与加载率随步速显著上升，因此在主对照中按实测前进中位速度最接近的组合做匹配比较，避免以慢打快。</p></div>
+    <div class="card rule reveal"><span class="ix">准则 03</span><h4>1 ms 高频力学采样</h4><p>着地冲击峰值与加载率直接基于 1,000 Hz 物理子步接触力时间序列计算，准确捕捉硬碰撞瞬间尖刺。</p></div>
+    <div class="card rule reveal"><span class="ix">准则 04</span><h4>步态同构一致性检验</h4><p>对比前校验左右脚相位、腾空比与步频比例，确保比较发生在相似的自然交替步态之内。</p></div>
+    <div class="card rule reveal"><span class="ix">准则 05</span><h4>重复训练噪声门槛与 95% CI</h4><p>所有走完率报告 Wilson 95% 置信区间；指标差异须大于同一脚型重复训练自身波动噪声门槛才计为显着改进。</p></div>
+    <div class="card rule reveal"><span class="ix">准则 06</span><h4>可比口径严格隔离</h4><p>对于硬脚单板与柔顺多链之间计算原理存在结构差异的中间几何量，不强行做跨构型绝对排名，只保留内部消融参考。</p></div>
+  </div>
+
+  <h3>核心评测指标与噪声判别门槛</h3>
+  <div class="tablewrap reveal"><table>
+    <thead><tr><th>指标名称</th><th class="num">主格门槛（1.0 m/s）</th><th class="num">高速格门槛（1.5 / 1.8 m/s）</th><th>计量单位</th></tr></thead>
+    <tbody id="thrTable"></tbody>
+  </table></div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="#top" style="color:#fff"><span class="logo"></span>SoftFoot <small>Benchmark</small></a>
+      <p style="margin-top:8px">面向 Unitree R1 的仿生自适应足底产品技术主页与标准化对比基准。全量资产支持纯静态本地与离线演示，无需云端计算资源。</p>
+    </div>
+    <div>
+      <h5>页面导航</h5>
+      <a href="#design">3×4 设计与 3D 外壳</a>
+      <a href="#explorer">3D 地形交互探索</a>
+      <a href="#videos">同框实测视频</a>
+      <a href="#benchmark">基准实测与矩阵</a>
+      <a href="#protocol">评测准则</a>
+    </div>
+    <div>
+      <h5>静态发布版本</h5>
+      <p>GitHub Pages Edition · 100% 离线静态构建，支持浏览器直接运行与云端托管</p>
+      <a href="index.html" class="langlink">Switch to English</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg"></dialog>
+<script type="module" src="assets/vendor/model-viewer.min.js"></script>
+<script type="module" src="assets/explorer3d.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
