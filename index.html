@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftFoot · Adaptive Humanoid Foot & Standardized Benchmark</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('sf-theme') || 'light';</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="top on-hero" id="topbar">
+  <a class="brand" href="#top"><span class="logo"></span>SoftFoot <small>Benchmark</small></a>
+  <nav id="nav">
+    <a href="#design">3×4 Design & Shells</a>
+    <a href="#explorer">3D Terrain Explorer</a>
+    <a href="#videos">Video Comparisons</a>
+    <a href="#benchmark">6-Foot Matrix</a>
+    <a href="#protocol">Protocol</a>
+  </nav>
+  <div class="tbtns">
+    <a class="langbtn" id="langBtn" href="zh.html" hreflang="zh">中文</a>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="bggrid" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span>Unitree R1 · Adaptive Bionic Foot · Standardized Benchmark</span>
+        <h1>Passive plantar compliance built for <span class="gradtext">rough humanoid locomotion.</span></h1>
+        <p class="lead"><b>SoftFoot 3×4</b> integrates 15 articulated toe segments across three parallel chains, a 2% pre-strained slotted PU rubber outsole, calibrated SWP-B support springs, and lightweight V1/V2 protective shells onto Unitree R1 under one reproducible evaluation benchmark.</p>
+        <div class="btnrow">
+          <a class="btn primary" href="#explorer">Launch 3D Explorer <span class="arr">→</span></a>
+          <a class="btn ghost" href="#design">3×4 Hardware & Shells</a>
+          <a class="btn ghost" href="#benchmark">6-Foot Benchmark Matrix</a>
+        </div>
+      </div>
+      <div class="showcase">
+        <div class="sc-top">
+          <span class="seg" id="heroSeg">
+            <button class="on" data-i="0">Irregular Bars</button>
+            <button data-i="1">Cobble Slope</button>
+            <button data-i="2">Flat Reference</button>
+          </span>
+          <span class="tag soft">MuJoCo Comparison</span>
+        </div>
+        <video id="heroVideo" src="media/video/bars_soft_vs_rigid_15.mp4#t=0.5" muted loop playsinline autoplay preload="auto"></video>
+        <div class="cap" id="heroCap"></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-count="15">15</span> Segments</b><span>3 articulated plantar chains per foot adapting passively to bars and stones</span></div>
+      <div class="stat"><b><span data-count="36">36</span> Targets</b><span>Dense interactive 3D terrain waypoints with Walk & Run physics trajectories</span></div>
+      <div class="stat"><b><span data-count="48">48</span> Taxels</b><span>ES-48P insole pressure channels synchronized with ground contact forces</span></div>
+      <div class="stat"><b><span data-count="6">6</span> Foot Models</b><span>Controlled factorial benchmark comparing scale, chain count, and rubber sole</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORE HIGHLIGHTS ============ -->
+<section class="band" id="glance">
+  <div class="band-in">
+    <p class="kicker">Key Validated Findings</p>
+    <h2>Measurable mechanical advantages on unstructured terrain</h2>
+    <p class="sub">Under matched terrain conditions, commanded speeds, and 1 kHz physics force logging, the compliant multi-chain foot architecture demonstrates consistent gains across three key dimensions. (Unified re-runs for the 3×4 production shell and ablation variants will populate the 6-foot table below.)</p>
+    <div class="findings">
+      <div class="find reveal">
+        <div class="big gradtext">−21% to −45%</div>
+        <h4>Slower Landing Force Build-Up (Loading Rate)</h4>
+        <p>Across cobble slopes, gravel, and irregular bars, passive plantar articulation cushions touchdown and slows vertical ground force rise rate by 21–45% across independent policy seeds.</p>
+        <span class="lvl">1 kHz contact sampling · consistent across 4 seed pairings</span>
+      </div>
+      <div class="find reveal">
+        <div class="big">≈ 3 × Contact Area</div>
+        <h4>Load Spreading & Spike Mitigation</h4>
+        <p>Independent chain deflection wraps over uneven 2–7 cm bars instead of concentrating body weight onto a single rigid plate edge, cutting numerical peak contact spikes and micro-slip.</p>
+        <span class="lvl">2.5 mm slotted PU outsole · transverse compliance test</span>
+      </div>
+      <div class="find reveal">
+        <div class="big">3 / 3 Non-Inferior</div>
+        <h4>Maintained Traversal Reliability</h4>
+        <p>Completion rate stays statistically non-inferior to the stock rigid plate across all three rough terrain suites under the −10 percentage-point Wilson 95% lower-bound test.</p>
+        <span class="lvl">Wilson 95% confidence intervals · n = 2,304 per cell</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<!-- ============ 01. DESIGN & 3D SHELLS ============ -->
+<section class="sec" id="design">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="n">01</span>Flagship Product Architecture</p>
+    <h2>SoftFoot 3×4 (115%) Hardware & Dual Industrial Shells</h2>
+    <p class="sub">The unified 3×4 design combines a 3-chain equal-area plantar architecture, a 2% pre-strained slotted polyurethane outsole, tuned SWP-B steel coil springs, and zero-interference PA12 outer housings engineered directly for the Unitree R1 ankle assembly.</p>
+  </div>
+
+  <div class="feetgrid">
+    <div class="card foot reveal">
+      <div class="cover"><img src="media/hw/shell_r1_comparison.png" alt="R1 rigid foot comparison" loading="lazy"></div>
+      <div class="body">
+        <span class="tag rigid">Reference Baseline</span>
+        <h4>Unitree R1 Rigid Foot</h4>
+        <p>Stock monolithic flat foot plate with zero passive compliance or actuation, serving as the reference baseline across all benchmark evaluations.</p>
+        <div class="specs"><span>Single rigid plate</span><span>No actuator</span><span>100% stock geometry</span></div>
+      </div>
+    </div>
+    <div class="card foot reveal">
+      <div class="cover"><img src="media/hw/shell_obstacle_conform.png" alt="SoftFoot 3x4 obstacle conformity" loading="lazy"></div>
+      <div class="body">
+        <span class="tag soft">Flagship Architecture</span>
+        <h4>SoftFoot 3×4 · 115% (Slotted Sole + Tuned Springs + Shells)</h4>
+        <p>Three articulated chains (15 toe segments) bonded to a 2.5 mm pre-strained slotted rubber sole, tensioned by a 60 N pushrod against SWP-B support springs.</p>
+        <div class="specs"><span>15 toe segments</span><span>3 × 6,700 N/m bands</span><span>60 N pushrod</span><span>V1 / V2 shells</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Interactive 3D Shell Assembly & Engineering Specifications</h3>
+  <div class="grid2">
+    <div class="reveal">
+      <div class="controls" id="mvSeg">
+        <label>Shell Edition</label>
+        <span class="seg">
+          <button class="on" data-src="media/3d/SoftFoot_3x4_115_V1_AeroWhite.glb">V1 · AeroWhite</button>
+          <button data-src="media/3d/SoftFoot_3x4_115_V2_CarbonGold.glb">V2 · CarbonGold</button>
+        </span>
+      </div>
+      <div id="mvBox" class="stage">
+        <model-viewer id="mvEl" src="media/3d/SoftFoot_3x4_115_V1_AeroWhite.glb" camera-controls auto-rotate shadow-intensity="0.65" exposure="1.05" style="width:100%;height:100%" alt="SoftFoot 3x4 shell assembly"></model-viewer>
+      </div>
+      <p class="note">Fully offline local rendering: drag to orbit 360° and zoom in to inspect the internal helical support coils and slotted outsole channels.</p>
+    </div>
+    <div class="reveal">
+      <div class="tablewrap"><table>
+        <thead><tr><th>3×4 Mechanical & Simulation Parameter</th><th>Specification</th></tr></thead>
+        <tbody id="specsTable"></tbody>
+      </table></div>
+      <div class="tablewrap" style="margin-top:14px"><table>
+        <thead><tr><th>V1 / V2 Shell Geometry Verification</th><th class="num">V1 AeroWhite</th><th class="num">V2 CarbonGold</th></tr></thead>
+        <tbody id="shellTable"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <h3>Hardware Renders (Click to Enlarge)</h3>
+  <div class="gallery" id="hwGallery"></div>
+</section>
+
+<!-- ============ 02. INTERACTIVE 3D EXPLORER ============ -->
+<section class="sec" id="explorer">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="n">02</span>Interactive 3D Terrain Sandbox</p>
+    <h2>Click anywhere on the 3D cobble terrain to navigate, halt, and inspect sole pressure</h2>
+    <p class="sub">Powered by pure-static Three.js over a ±6.5 m rolling hill mesh and 3,543 instanced potato cobbles, driven by <b>36 whole-map navigation targets × Walk (0.70 m/s) / Run (1.45 m/s)</b> physics trajectories plus an in-place standing balance state.</p>
+  </div>
+
+  <div class="notice"><span><b>Controls:</b> <b>Left-click</b> anywhere on the 3D terrain or top-right radar minimap to drop a beacon and walk toward the nearest target; <b>Left-drag</b> to orbit 360°, <b>Scroll</b> to zoom right down to foot-stone contact; <b>Right-click</b> (or click Halt) to clear the goal and blend smoothly into standing Idle. Sole heatmaps display simulated ES-48P pressure capped at 1,500 kPa.</span></div>
+
+  <div class="xp3d">
+    <div>
+      <div class="canvas3d-wrap" id="canvas3dWrap">
+        <div class="loadmask" id="load3dMask">Loading offline 3D robot & terrain scene…</div>
+        <div class="hud-top">
+          <div class="hud-group" aria-label="Shell toggle">
+            <button class="on" data-shell="v1">V1 White</button>
+            <button data-shell="v2">V2 Gold</button>
+            <button data-shell="bare">Internal View</button>
+          </div>
+          <div class="hud-group" aria-label="Speed gear">
+            <button data-spd="walk">Walk 0.70</button>
+            <button class="on" data-spd="run">Run 1.45</button>
+          </div>
+          <div class="hud-group" aria-label="Camera & Stop">
+            <button class="on" id="btnFollow3d">Follow Cam</button>
+            <button class="danger" id="btnStop3d">Right-Click / Halt</button>
+          </div>
+        </div>
+        <div class="minimap-box">
+          <canvas id="minimapCanvas" width="220" height="220"></canvas>
+          <div class="minimap-cap">36-Target Radar (Click)</div>
+        </div>
+        <div class="hud-bot">
+          <button class="iconbtn" id="btnPlay3d" type="button" style="width:28px;height:28px;font-size:12px;background:rgba(255,255,255,.15);border:0;color:#fff" aria-label="Play or pause">❚❚</button>
+          <input id="scrubber3d" type="range" min="0" max="100" value="0">
+          <span id="time3dLab" style="font-variant-numeric:tabular-nums;min-width:74px;text-align:right">0.0 / 0.0 s</span>
+        </div>
+      </div>
+      <p class="note" id="status3d" style="margin-top:10px;font-weight:600;color:var(--ink-2)">Initializing…</p>
+    </div>
+
+    <div>
+      <div class="footpanel">
+        <h5><span><span class="tag soft">SoftFoot 3×4</span> Simulated ES-48P Sole Pressure</span><span class="note" style="margin:0">Left · Right</span></h5>
+        <canvas id="footCanvas" width="380" height="305"></canvas>
+        <div class="readout" id="roPressure">Waiting for simulation sync…</div>
+      </div>
+      <div class="legend"><span>0 kPa</span><span class="ramp" id="rampBar"></span><span>≥ 1,500 kPa (clamped · red dot = CoP)</span></div>
+      <div class="chart" id="grfChart"></div>
+      <p class="note">Note: All 36 navigation trajectories and plantar pressure maps are sampled from the exact same contact state step-by-step across the ±6.5 m cobble landscape.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03. COMPARISON VIDEOS ============ -->
+<section class="sec" id="videos">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="n">03</span>Side-by-Side Evaluations</p>
+    <h2>Bars, Cobble Slope & Outsole Material Ablation Clips</h2>
+    <p class="sub">Synchronized dual-view recordings contrasting adaptive plantar compliance against the stock rigid plate and bare-toe links at 1.5 m/s commanded speed (hover to preview, click for fullscreen).</p>
+  </div>
+  <div class="controls" id="vidFilters"></div>
+  <div class="gallery" id="vidGallery"></div>
+</section>
+
+<!-- ============ 04. 6-FOOT BENCHMARK MATRIX ============ -->
+<section class="sec" id="benchmark">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="n">04</span>Standardized 6-Foot Control Matrix</p>
+    <h2>Factorial Foot Comparison Benchmark</h2>
+    <p class="sub">Isolates scale factor (100% vs 115%), chain count (3 vs 4 vs 5 chains), and rubber outsole contribution under identical RL training and test protocols. Currently evaluated groups show verified metrics with 95% Wilson intervals; remaining configurations carry clean <code>/</code> placeholders until unified benchmark re-runs finish.</p>
+  </div>
+  <div id="matrixBox"></div>
+</section>
+
+<!-- ============ 05. PROTOCOL & METRICS ============ -->
+<section class="sec" id="protocol">
+  <div class="sec-head reveal">
+    <p class="kicker"><span class="n">05</span>Scientific Benchmark Protocol</p>
+    <h2>Fair, Controlled, and Reproducible Evaluation</h2>
+    <p class="sub">Six strict comparison rules ensure that observed dynamic gains isolate mechanical foot hardware rather than reward shaping or speed mismatch.</p>
+  </div>
+
+  <div class="grid4" style="margin-bottom:20px">
+    <figure class="reveal"><div class="shot"><img src="media/img/hill_strip.jpg" alt="Cobble slope terrain" loading="lazy"><span class="lab">Cobble Slope</span></div><figcaption>±20 cm rolling slopes seeded with irregular ~4.4 cm protruding stones.</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="media/img/gravel_strip.jpg" alt="Gravel terrain" loading="lazy"><span class="lab">Gravel</span></div><figcaption>Dense 5–8 cm loose gravel particles inducing multi-point lateral slip.</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="media/img/bars_strip.jpg" alt="Bars and bumps terrain" loading="lazy"><span class="lab">Bars & Bumps</span></div><figcaption>Random ±30 cm elevation bumps crossed by 2–7 cm wooden bars and roots.</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="media/hw/shell_r1_comparison.png" alt="Flat ground reference" loading="lazy"><span class="lab">Flat & 5 Speeds</span></div><figcaption>0.5 to 1.8 m/s commanded speeds across 8 s episodes with random pushes.</figcaption></figure>
+  </div>
+
+  <div class="rules">
+    <div class="card rule reveal"><span class="ix">RULE 01</span><h4>Identical Training Recipe</h4><p>Every candidate foot trains with the exact same reward, curriculum schedule, iteration budget, and final checkpoint selection rule across two independent seeds.</p></div>
+    <div class="card rule reveal"><span class="ix">RULE 02</span><h4>Actual Speed Matching</h4><p>Because landing forces scale with forward speed, impact and loading-rate comparisons pair runs at closest median achieved speed.</p></div>
+    <div class="card rule reveal"><span class="ix">RULE 03</span><h4>1 kHz Contact Sampling</h4><p>Landing impact peaks and force rise rates are integrated directly from 1 ms physics sub-steps to capture sharp rigid contact transients.</p></div>
+    <div class="card rule reveal"><span class="ix">RULE 04</span><h4>Same-Gait Verification</h4><p>Left-right phase symmetry, flight-time balance, and cadence ratio are checked before pairing so non-alternating gaits are filtered out.</p></div>
+    <div class="card rule reveal"><span class="ix">RULE 05</span><h4>Noise Thresholds & 95% CI</h4><p>All completion rates report Wilson 95% confidence bounds, and effect claims require exceeding baseline repeat-seed variance.</p></div>
+    <div class="card rule reveal"><span class="ix">RULE 06</span><h4>Apples-to-Apples Metrics</h4><p>Sole geometry-dependent intermediates are isolated from cross-morphology leaderboards where rigid plates and segmented chains compute area differently.</p></div>
+  </div>
+
+  <h3>Noise Thresholds & Metrics Summary</h3>
+  <div class="tablewrap reveal"><table>
+    <thead><tr><th>Metric</th><th class="num">Main Cell (1.0 m/s)</th><th class="num">High-Speed Cells</th><th>Unit</th></tr></thead>
+    <tbody id="thrTable"></tbody>
+  </table></div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="#top" style="color:#fff"><span class="logo"></span>SoftFoot <small>Benchmark</small></a>
+      <p style="margin-top:8px">Adaptive robotic foot showcase & standardized evaluation suite for Unitree R1. Self-contained offline static bundle compatible with local demo and GitHub Pages.</p>
+    </div>
+    <div>
+      <h5>Navigation</h5>
+      <a href="#design">3×4 Design & Shells</a>
+      <a href="#explorer">3D Terrain Explorer</a>
+      <a href="#videos">Video Comparisons</a>
+      <a href="#benchmark">6-Foot Matrix</a>
+      <a href="#protocol">Benchmark Protocol</a>
+    </div>
+    <div>
+      <h5>Preview Edition</h5>
+      <p>Confidential Preview · Designed for investor review & partner evaluation</p>
+      <a href="zh.html" class="langlink">切换到中文版</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg"></dialog>
+<script type="module" src="assets/vendor/model-viewer.min.js"></script>
+<script type="module" src="assets/explorer3d.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
