@@ -121,20 +121,40 @@
     </div>
   </div>
 
-  <h3>Interactive 3D Shell Assembly & Engineering Specifications</h3>
+  <h3>Interactive 3D Shell Assembly &amp; Pushrod Tension Control</h3>
   <div class="grid2">
     <div class="reveal">
       <div class="controls" id="mvSeg">
-        <label>Shell Edition</label>
+        <label>View Edition</label>
         <span class="seg">
-          <button class="on" data-src="media/3d/SoftFoot_3x4_115_V1_AeroWhite.glb">V1 · AeroWhite</button>
-          <button data-src="media/3d/SoftFoot_3x4_115_V2_CarbonGold.glb">V2 · CarbonGold</button>
+          <button class="on" data-edition="v1">V1 · AeroWhite</button>
+          <button data-edition="v2">V2 · CarbonGold</button>
+          <button data-edition="xray">X-Ray Internal</button>
         </span>
       </div>
-      <div id="mvBox" class="stage">
-        <model-viewer id="mvEl" src="media/3d/SoftFoot_3x4_115_V1_AeroWhite.glb" camera-controls auto-rotate shadow-intensity="0.65" exposure="1.05" style="width:100%;height:100%" alt="SoftFoot 3x4 shell assembly"></model-viewer>
+      <div id="mvBox" class="stage"></div>
+      <div class="dof-panel">
+        <div class="dof-head">
+          <span><b>Active Foot DOF (OK03 Pushrod Stroke)</b></span>
+          <b id="dofVal">7.00 mm</b>
+        </div>
+        <div class="dof-row">
+          <input id="dofSlider" type="range" min="0" max="10" step="0.05" value="7" aria-label="Pushrod tension slider">
+          <button type="button" class="dof-auto" id="dofAutoBtn">▶ Auto Cycle</button>
+        </div>
+        <div class="dof-presets">
+          <span class="note" style="margin:0 4px 0 0">Presets:</span>
+          <button type="button" data-cmd="0">0.0 Relaxed</button>
+          <button type="button" data-cmd="5">5.0 Zero-Slack</button>
+          <button type="button" class="on" data-cmd="7">7.0 Nominal Gait</button>
+          <button type="button" data-cmd="10">10.0 Max Tension (60 N)</button>
+        </div>
+        <div class="dof-meta">
+          <span id="dofTelemetry">Pushrod Travel 6.92 mm · Cable Pull Force 37.6 N · Chain Arch Curl 17.8°</span>
+          <span class="tag good" id="dofZone">Nominal Gait Stiffness (7 mm)</span>
+        </div>
       </div>
-      <p class="note">Fully offline local rendering: drag to orbit 360° and zoom in to inspect the internal helical support coils and slotted outsole channels.</p>
+      <p class="note">Drag the slider (or switch to <b>X-Ray Internal / Side Profile</b>) to actuate the dorsal pushrod, idler pulley, 3 yellow plantar tendons, compression coils, and 2% pre-strained slotted rubber sole across the real 0.5 ms MuJoCo sweep (drag 360° to orbit, scroll to zoom).</p>
     </div>
     <div class="reveal">
       <div class="tablewrap"><table>
@@ -283,7 +303,7 @@
 </footer>
 
 <dialog id="dlg"></dialog>
-<script type="module" src="assets/vendor/model-viewer.min.js"></script>
+<script type="module" src="assets/foot3d.js"></script>
 <script type="module" src="assets/explorer3d.js"></script>
 <script src="assets/app.js"></script>
 </body>

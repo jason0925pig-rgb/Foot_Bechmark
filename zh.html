@@ -121,20 +121,40 @@
     </div>
   </div>
 
-  <h3>3D 装配总成与核心物理参数</h3>
+  <h3>3D 装配总成与推杆松紧自由度交互</h3>
   <div class="grid2">
     <div class="reveal">
       <div class="controls" id="mvSeg">
         <label>外观选型</label>
         <span class="seg">
-          <button class="on" data-src="media/3d/SoftFoot_3x4_115_V1_AeroWhite.glb">V1 · 航空白机甲版</button>
-          <button data-src="media/3d/SoftFoot_3x4_115_V2_CarbonGold.glb">V2 · 碳纤暗金外骨骼</button>
+          <button class="on" data-edition="v1">V1 · 航空白机甲版</button>
+          <button data-edition="v2">V2 · 碳纤暗金外骨骼</button>
+          <button data-edition="xray">透视内部机构</button>
         </span>
       </div>
-      <div id="mvBox" class="stage">
-        <model-viewer id="mvEl" src="media/3d/SoftFoot_3x4_115_V1_AeroWhite.glb" camera-controls auto-rotate shadow-intensity="0.65" exposure="1.05" style="width:100%;height:100%" alt="SoftFoot 3×4 外壳总成"></model-viewer>
+      <div id="mvBox" class="stage"></div>
+      <div class="dof-panel">
+        <div class="dof-head">
+          <span><b>足底拉紧自由度（OK03 推杆行程）</b></span>
+          <b id="dofVal">7.00 mm</b>
+        </div>
+        <div class="dof-row">
+          <input id="dofSlider" type="range" min="0" max="10" step="0.05" value="7" aria-label="推杆拉紧行程滑块">
+          <button type="button" class="dof-auto" id="dofAutoBtn">▶ 自动演示松紧</button>
+        </div>
+        <div class="dof-presets">
+          <span class="note" style="margin:0 4px 0 0">档位快切：</span>
+          <button type="button" data-cmd="0">0.0 全松柔顺</button>
+          <button type="button" data-cmd="5">5.0 消隙零位</button>
+          <button type="button" class="on" data-cmd="7">7.0 默认步态</button>
+          <button type="button" data-cmd="10">10.0 最紧锁定 (60 N)</button>
+        </div>
+        <div class="dof-meta">
+          <span id="dofTelemetry">推杆位移 6.92 mm · 拉线推力 37.6 N · 趾链收紧弯角 17.8°</span>
+          <span class="tag good" id="dofZone">5.5–7.5 mm 主力步态区</span>
+        </div>
       </div>
-      <p class="note">完全本地离线渲染：左键拖动 360° 查看各向细节，滚轮缩放观察内部螺旋支撑弹簧与橡胶底开槽通道。</p>
+      <p class="note">拖动滑块或点击上方「透视内部机构 / 侧视剖面」，可实时观察推杆活塞、前轮滑轮、3 根金黄色趾链肌腱及 2% 预拉伸开槽橡胶底随拉紧度协同弯曲与收紧（左键拖拽旋转 360°、滚轮缩放）。</p>
     </div>
     <div class="reveal">
       <div class="tablewrap"><table>
@@ -283,7 +303,7 @@
 </footer>
 
 <dialog id="dlg"></dialog>
-<script type="module" src="assets/vendor/model-viewer.min.js"></script>
+<script type="module" src="assets/foot3d.js"></script>
 <script type="module" src="assets/explorer3d.js"></script>
 <script src="assets/app.js"></script>
 </body>

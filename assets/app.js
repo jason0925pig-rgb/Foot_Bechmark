@@ -32,14 +32,7 @@ function openMedia(src, isVideo) {
 }
 dlg.addEventListener('click', () => { dlg.close(); dlg.innerHTML = ''; });
 
-/* ---------- Local Offline <model-viewer> & Hardware Specs ---------- */
-const mvEl = $('#mvEl');
-if (mvEl) {
-  $$('#mvSeg button').forEach(b => b.addEventListener('click', () => {
-    $$('#mvSeg button').forEach(x => x.classList.toggle('on', x === b));
-    mvEl.setAttribute('src', b.dataset.src);
-  }));
-}
+/* ---------- Hardware Details & Media Gallery (3D DOF Inspector runs via assets/foot3d.js) ---------- */
 
 const HW_IMAGES = [
   ['shell_r1_comparison.png', T('Left to right: R1 rigid foot, core SoftFoot, AeroWhite V1 and CarbonGold V2 shells.', '从左到右：R1 原装硬脚、基础自适应结构、V1 航空白外壳与 V2 碳纤金外壳。')],
