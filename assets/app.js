@@ -35,12 +35,10 @@ dlg.addEventListener('click', () => { dlg.close(); dlg.innerHTML = ''; });
 /* ---------- Hardware Details & Media Gallery (3D DOF Inspector runs via assets/foot3d.js) ---------- */
 
 const HW_IMAGES = [
-  ['shell_r1_comparison.png', T('Left to right: R1 rigid foot, core SoftFoot, AeroWhite V1 and CarbonGold V2 shells.', '从左到右：R1 原装硬脚、基础自适应结构、V1 航空白外壳与 V2 碳纤金外壳。')],
-  ['shell_obstacle_conform.png', T('Obstruction test: toe chains conform over a bar while outer shells maintain positive clearance.', '横杆贴合验证：多链鞋底随障碍形变，前后外壳之间无干涉碰撞。')],
-  ['slotted_rubber_halfbar_conform.png', T('Independent transverse compliance: segmented outsole deflects locally on half-bar loading.', '横向独立顺应性：半横杆加载下，各胶条通道独立贴地包络。')],
-  ['slotted_rubber_bottom_closeup.png', T('Bottom architecture of the slotted fiber-reinforced PU outsole with end clamp bars.', '开槽夹布增强 PU 橡胶底背面构造与前后压条锚固结构。')],
-  ['macro_v1.png', T('AeroWhite V1 ankle housing and external helical support spring routing.', 'V1 航空白外壳与内部螺旋支撑弹簧近景装配细节。')],
-  ['macro_v2.png', T('CarbonGold V2 exoskeleton ribs and exposed anodized aluminum calipers.', 'V2 碳纤金外骨骼加强筋与铝金属装饰卡扣近景细节。')],
+  ['render_01_v1_studio_4k.webp', T('SoftFoot 3×4 (V1 · AeroWhite) — 4K Cycles studio render with PA12 shell, translucent cyan visor, helical springs & slotted PU sole.', 'SoftFoot 3×4（V1 航空白）4K 工业棚拍：无障碍自然贴地构型，展示 PA12 外壳、半透顶窗、蓝色压簧与五指开槽胶底细节。')],
+  ['render_02_dual_studio_4k.webp', T('AeroWhite V1 & CarbonGold V2 — Dual flagship studio render contrasting pearl-white shell geometry with matte carbon and gold coils.', 'V1 航空白 × V2 碳纤金双旗舰 4K 棚拍：无遮挡并置展示双色外观、琥珀玻璃视窗与阳极金支撑弹簧。')],
+  ['render_03_r1_bar_lowangle_4k.webp', T('Unitree R1 + SoftFoot 3×4 (Low-Angle Bar Stride) — Multi-chain arch flexing naturally over a 22 mm cylindrical bar.', 'Unitree R1 整机低机位跨步（22 mm 测试圆杆）：17.5 mm 超广角仰拍，展示多链足底折弯包络圆杆与素白机甲质感。')],
+  ['render_04_r1_cobble_hill_4k.webp', T('Unitree R1 + SoftFoot 3×4 (Cobble Slope Action) — Real uphill run frame showing independent toe links molding over river cobbles.', 'Unitree R1 真实鹅卵石斜坡实战图：复用 p14_run 真实上坡奔跑姿态与鹅卵石地形，展示三排趾节异位贴石自适应包络。')],
 ];
 if ($('#hwGallery')) {
   $('#hwGallery').innerHTML = HW_IMAGES.map(([f, cap]) => `<figure data-src="media/hw/${f}"><img src="media/hw/${f}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('');
